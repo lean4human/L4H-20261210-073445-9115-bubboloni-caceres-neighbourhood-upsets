@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073445-9115-bubboloni-caceres-neighbourhood-upsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple undirected graph with $V\\ne\\varnothing$. For $x\\in V$, let $B(x)=\\{x\\}\\cup\\{y\\in V\\mid\\{x,y\\}\\in E\\}$ be its closed neighbourhood. For $X\\subseteq V$, let $N(X)=\\bigcap_{x\\in X}B(x)$ be the common closed neighbourhood, with $N(\\varnothing)=V$.\n\nThe neighbourhood-convex sets form the family $\\mathcal{C}=\\{\\varnothing\\}\\cup\\{N(Y)\\mid Y\\subseteq V\\}$. Write $h$ for the neighbourhood-convex hull, given by $h(\\varnothing)=\\varnothing$ and $h(X)=N(N(X))$ for nonempty $X$. For $K\\in\\mathcal{C}$, let $\\operatorname{ex}(K)=\\{x\\in K\\mid K\\setminus\\{x\\}\\in\\mathcal{C}\\}$.\n\nAssume that this convexity is a convex geometry, meaning that $h(\\operatorname{ex}(K))=K$ for every $K\\in\\mathcal{C}$. The conjecture asserts that every upset $U\\subseteq V$ in the preorder $x\\preceq y$ defined by $B(x)\\subseteq B(y)$ belongs to $\\mathcal{C}$. Here $U$ is an upset if for all $x,y\\in V$, $x\\in U$ and $x\\preceq y$ imply $y\\in U$.",
+          "title": "Bubboloni–Cáceres conjecture on neighbourhood upsets",
+          "value": "Together with Lemma 29(iv) of the paper, the conjecture identifies the neighbourhood-convex sets with the upsets of the closed-neighbourhood inclusion preorder."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限简单无向图，且 $V\\ne\\varnothing$。对 $x\\in V$，记 $B(x)=\\{x\\}\\cup\\{y\\in V\\mid\\{x,y\\}\\in E\\}$ 为其闭邻域。对 $X\\subseteq V$，记 $N(X)=\\bigcap_{x\\in X}B(x)$ 为公共闭邻域，并约定 $N(\\varnothing)=V$。\n\n邻域凸集族为 $\\mathcal{C}=\\{\\varnothing\\}\\cup\\{N(Y)\\mid Y\\subseteq V\\}$。记 $h$ 为邻域凸包，其中 $h(\\varnothing)=\\varnothing$，非空 $X$ 的凸包为 $h(X)=N(N(X))$。对 $K\\in\\mathcal{C}$，其极点集为 $\\operatorname{ex}(K)=\\{x\\in K\\mid K\\setminus\\{x\\}\\in\\mathcal{C}\\}$。\n\n假设这一凸性构成凸几何，即每个 $K\\in\\mathcal{C}$ 都满足 $h(\\operatorname{ex}(K))=K$。以 $B(x)\\subseteq B(y)$ 定义邻域预序 $x\\preceq y$。猜想断言，该预序的每个上集 $U\\subseteq V$ 都属于 $\\mathcal{C}$。集合 $U$ 为上集，是指对所有 $x,y\\in V$，若 $x\\in U$ 且 $x\\preceq y$，则 $y\\in U$。",
+          "title": "Bubboloni–Cáceres 邻域上集猜想",
+          "value": "结合论文引理 29(iv)，这条猜想把邻域凸集族刻画为闭邻域包含预序的全体上集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniela Bubboloni",
+          "José Cáceres"
+        ],
+        "locator": "“Conclusions and future lines of work,” pp. 25–26, the sentence beginning “We conjecture that, given a convex geometry (G, n), any upset”.",
+        "path": "README.md",
+        "prior_credit": "Daniela Bubboloni and José Cáceres posed the conjecture in arXiv:2608.25912v1. TrureTuring proves it for every finite nonempty simple graph satisfying the convex geometry hypothesis in D5.S3.Combinatorics.Graph.BubboloniCaceresNeighbourhoodUpsets.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "494ac88139cd5f98580efebae2e6fbcc9b764adf",
+        "sha256": "377adaaacf911dc77a7c7881fcc782b4b8fb155ffa478466b369a884b2bb0dcd"
+      },
+      "state": "preparing",
+      "target_digest": "6ce8e62bd26c540385de7b789430a4dc1c4f97946e1b551adc915323a6b545af"
+    }
+  }
 }
