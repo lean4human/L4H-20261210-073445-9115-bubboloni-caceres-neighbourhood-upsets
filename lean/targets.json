@@ -24,6 +24,30 @@
           "value": "结合论文引理 29(iv)，这条猜想把邻域凸集族刻画为闭邻域包含预序的全体上集。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty common-neighbourhood input yields the whole set. The empty hull input yields the empty set. Convexity admits the empty and the whole sets, which are both upsets. Disconnected graphs and graphs with stars remain in scope.",
+        "correspondence": {
+          "conclusion": "The selected subset is empty or equals the common closed neighbourhood of some vertex subset, so it is neighbourhood-convex.",
+          "correspondence": "README.md and Target.lean agree on the five definitions, the two nested implications, all vertex and subset quantifiers, and the direction of neighbourhood inclusion.",
+          "definitions": "Sections 2.1–2.2, Definitions 3, 5, 9 and 28, Proposition 12(1) and the definition of upset in Section 5.1 fix the graph, convexity and order terminology.",
+          "hypotheses": "The finite nonempty simple graph satisfies extreme-point generation for every convex set. The selected subset is upward closed under inclusion of closed neighbourhoods.",
+          "reviewer": "site-review-FC4E99KhnmevpSCx7MC7mFysM51iWgvug7afEjgH1LQ",
+          "scope": "The first conjecture is recorded at every finite nonempty graph order. The even-order construction question and the extreme-vertices conjecture have distinct source coordinates.",
+          "source_statement": "The first conjecture in Conclusions and future lines of work, arXiv:2608.25912v1, pp. 25–26, asserts that any upset in P(G) is neighbourhood-convex when (G,n) is a convex geometry."
+        },
+        "dependencies": "The frozen target imports Mathlib for simple graphs and finite sets and defines its five graph-specific notions locally. Lemma 29(iv) describes the published converse, and the pinned TrureTuring theorem proves the recorded direction.",
+        "domains": "An arbitrary finite nonempty vertex type with decidable equality represents the vertices. SimpleGraph represents unordered, loopless adjacency, and Finset represents every vertex subset.",
+        "evidence": {
+          "audit_sha256": "3d1e2701b84a43d627c93880a95d1392bf85531a7bab704c0be36bb07f1de348",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad151cbb1a722f554a9e8d3b84763e057c2e3710bb25234885df33e9eede9310"
+        },
+        "nonvacuity": "In the singleton graph the convex family consists of the empty set and the singleton, and each is the hull of its extremes. Both are upsets, including the nonempty singleton.",
+        "preparer": "site-publication-494ac88139cd5f98580efebae2e6fbcc9b764adf",
+        "reviewer": "site-review-FC4E99KhnmevpSCx7MC7mFysM51iWgvug7afEjgH1LQ",
+        "source_sha256": "377adaaacf911dc77a7c7881fcc782b4b8fb155ffa478466b369a884b2bb0dcd",
+        "target_digest": "6ce8e62bd26c540385de7b789430a4dc1c4f97946e1b551adc915323a6b545af"
+      },
       "source": {
         "authors": [
           "Daniela Bubboloni",
@@ -35,7 +59,7 @@
         "revision": "494ac88139cd5f98580efebae2e6fbcc9b764adf",
         "sha256": "377adaaacf911dc77a7c7881fcc782b4b8fb155ffa478466b369a884b2bb0dcd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ce8e62bd26c540385de7b789430a4dc1c4f97946e1b551adc915323a6b545af"
     }
   }

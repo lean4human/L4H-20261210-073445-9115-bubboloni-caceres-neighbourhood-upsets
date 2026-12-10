@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singleton and disconnected graphs enter the binders. The finite graph order has no upper bound.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The graph binders give the full domain of the implication from convex geometry to convexity of all upsets.",
+      "definitions": "Fintype and Nonempty express the finite nonempty vertex set. SimpleGraph gives symmetric, irreflexive adjacency.",
+      "dependencies": "Mathlib supplies SimpleGraph and Finset. Their membership and adjacency match the paper's graph model.",
+      "hypotheses": "DecidableEq supplies finite-set operations and is available classically on every vertex type in the source domain.",
+      "nonvacuity": "The singleton graph has both subsets convex and satisfies the extreme-point generation hypothesis.",
+      "quantifiers": "The target binds an arbitrary vertex type, its finite structure and an arbitrary simple graph on it.",
+      "scope_and_credit": "Section 2.1 on p. 3 specifies the graph conventions used by Bubboloni and Cáceres throughout the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an isolated vertex the closed neighbourhood is its singleton. At a star it is all vertices.",
+      "clause": "closed-neighbourhood",
+      "conclusion": "The finite set returned is exactly the vertex x together with all vertices adjacent to x.",
+      "definitions": "A candidate y is retained if x equals y or adjacency G.Adj x y holds, which is the paper's closed neighbourhood.",
+      "dependencies": "The definition uses Finset.univ, equality and SimpleGraph.Adj. Undirected adjacency gives the unordered edge convention.",
+      "hypotheses": "This definition uses the finite simple graph and applies before imposing the convex geometry hypothesis.",
+      "nonvacuity": "Reflexive membership comes from the equality disjunct even when the graph has an empty edge set.",
+      "quantifiers": "For each vertex x, the filter visits every candidate vertex y in the finite universe.",
+      "scope_and_credit": "Section 2.1 on p. 3 defines this set as N[x]. The frozen manuscript writes B(x) for the same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When X is empty, every candidate satisfies the universal condition and the returned set is all of V.",
+      "clause": "common-closed-neighbourhood",
+      "conclusion": "A vertex belongs to the returned common neighbourhood exactly when it belongs to B(x) for each x in X.",
+      "definitions": "The univ filter with a universal membership condition computes the intersection of the closed neighbourhoods indexed by X.",
+      "dependencies": "The rule uses the closedNeighbourhood definition and finite universe membership.",
+      "hypotheses": "The domain of X is the entire powerset of V as represented by Finset V.",
+      "nonvacuity": "For singleton X the output is its vertex's closed neighbourhood. For empty X it includes every vertex.",
+      "quantifiers": "For each input X and candidate y, the membership test ranges over every vertex x of X.",
+      "scope_and_credit": "Definition 3 on p. 5 gives the intersection and empty input convention under the paper's notation N[X].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left disjunct admits the empty set even when a star lies in every common neighbourhood. Y empty gives K equal to V.",
+      "clause": "convex-family",
+      "conclusion": "The predicate holds precisely for members of the manuscript's family C, corresponding to the paper's n.",
+      "definitions": "Convexity is the disjunction of K being empty and K being an image of the common closed neighbourhood operator.",
+      "dependencies": "The predicate uses common from the preceding clause and the finite empty set.",
+      "hypotheses": "The family is defined for every graph in the source domain and provides the antecedent for generation of each K.",
+      "nonvacuity": "Every graph has convex sets given by the empty set and the whole, which are distinct on the specified domain.",
+      "quantifiers": "Each K is a finite vertex subset. The existential witness Y can be any vertex subset, including the empty set.",
+      "scope_and_credit": "The range of N is specified on p. 5. Definition 9 on p. 7 adjoins the empty set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At K1 the common closed neighbourhood of V equals V. The explicit empty branch sends the empty set to itself.",
+      "clause": "convex-hull",
+      "conclusion": "The resulting finite set is the neighbourhood-convex hull used for the extreme-point generation equation.",
+      "definitions": "The empty branch returns the empty set. The nonempty branch composes the common closed neighbourhood operator with itself.",
+      "dependencies": "Definition 5 gives double polarity, and Proposition 12(1) identifies the hull of nonempty inputs with that closure.",
+      "hypotheses": "The double application is conditioned on X being nonempty, as in Proposition 12(1).",
+      "nonvacuity": "A nonempty X has a hull containing X by Proposition 12(1), and the empty X already belongs to the convex family.",
+      "quantifiers": "The hull is defined on all finite subsets X, with cases decided by equality with the empty set.",
+      "scope_and_credit": "The paper locates neighbourhood closure on p. 6 and states the two hull cases on p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter of the empty set is empty. For a convex singleton its sole vertex is extreme because the empty set is convex.",
+      "clause": "extreme-vertices",
+      "conclusion": "The filter returns precisely the vertices in K whose deletion leaves a neighbourhood-convex set.",
+      "definitions": "K.erase x is K with x removed, and the membership test is the neighbourhood-convexity predicate applied to that deletion.",
+      "dependencies": "The test uses Finset.filter, Finset.erase and the convex family obtained by adjoining the empty set.",
+      "hypotheses": "The universal geometry hypothesis applies this operation after receiving convexity of K as an antecedent.",
+      "nonvacuity": "On the singleton graph the whole vertex set is convex and its sole vertex passes the deletion test.",
+      "quantifiers": "The extreme-vertex filter checks every x of K. Its application in the target is restricted to convex K.",
+      "scope_and_credit": "Section 2.2 on p. 4 gives the extreme-point definition for the chosen convexity. Sections 3 and 4 use it for n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For K empty, the extremes and hull are both empty. The equation must also hold for the whole vertex set.",
+      "clause": "geometry-hypothesis",
+      "conclusion": "Once the geometry condition holds, the consequent checks every upset for neighbourhood convexity.",
+      "definitions": "The expression hull G (extremes G K) is h(ex(K)) using the same convex family for deletion and hull.",
+      "dependencies": "The condition uses the convex, hull and extremes definitions and equality of finite sets.",
+      "hypotheses": "The graph-level condition is the source definition of a convex geometry. The field of hypotheses repeats this condition.",
+      "nonvacuity": "The singleton graph satisfies the antecedent, since its empty set and full singleton are each generated by their extremes.",
+      "quantifiers": "The antecedent quantifies over all finite subsets K on the fixed graph and requires the equation whenever K is convex.",
+      "scope_and_credit": "Section 2.2 on p. 4 defines convex geometry by K equal to its extreme-point hull. The frozen equality reverses the written sides.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of neighbourhoods satisfies both inclusions, as required for the preorder defined before the geometry restriction.",
+      "clause": "neighbourhood-preorder",
+      "conclusion": "The relation tests upward membership from x in U to y. The Lean inclusion has the paper's orientation.",
+      "definitions": "It holds exactly when the closed neighbourhood of x is contained in the closed neighbourhood of y.",
+      "dependencies": "Both sides of the Lean relation use closedNeighbourhood on the same graph and subset inclusion on finite sets.",
+      "hypotheses": "Reflexivity and transitivity are inherited from non-strict inclusion. Theorem 14 derives antisymmetry under the geometry hypothesis.",
+      "nonvacuity": "For any vertex x the relation holds at x and x by reflexivity of finite-set inclusion.",
+      "quantifiers": "The relation is applied to any pair of vertices x and y of the same graph.",
+      "scope_and_credit": "Definition 28 on p. 16 specifies P(G). The vicinal preorder discussed on p. 17 has a different source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty U satisfies upward closure vacuously and the whole U satisfies it by membership of every y.",
+      "clause": "upset-condition",
+      "conclusion": "The predicate is the paper's upset condition for P(G) and is used as a sufficient condition for convexity.",
+      "definitions": "Upward closure sends membership of x and the relation from x to y to membership of y.",
+      "dependencies": "The condition uses precisely the closed-neighbourhood inclusion relation from Definition 28.",
+      "hypotheses": "The upset condition is the per-set antecedent within the consequent of the graph-level geometry implication.",
+      "nonvacuity": "In the singleton graph the full set gives an upset with a vertex witnessing the antecedent x in U.",
+      "quantifiers": "For an arbitrary U, the Lean predicate quantifies over each x in U and each vertex y in V.",
+      "scope_and_credit": "Section 5.1 on p. 15 supplies the upset definition, which the first conjecture applies to P(G).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty upset is convex, and the full set is convex with the empty intersection as witness. The target is uniform in graph order.",
+      "clause": "upsets-are-convex",
+      "conclusion": "The asserted direction is from upset to neighbourhood-convex set. Lemma 29(iv) establishes the direction from convex set to upset.",
+      "definitions": "The consequent convex G U is membership in the family formed from common closed neighbourhoods and the empty set.",
+      "dependencies": "The statement uses only the five defined notions with Mathlib's graph and finite-set primitives. The pinned result serves as a proof reference.",
+      "hypotheses": "The graph must generate every convex set by its extremes, and the chosen U must satisfy upward closure for P(G).",
+      "nonvacuity": "K1 meets the geometry condition and has a nonempty upset. The paper's computation through order nine is historical evidence.",
+      "quantifiers": "The implication covers every finite nonempty simple graph and every vertex subset U of that graph.",
+      "scope_and_credit": "Bubboloni and Cáceres pose the first conjecture across pp. 25–26. TrureTuring supplies the matching universal proof at the cited revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad151cbb1a722f554a9e8d3b84763e057c2e3710bb25234885df33e9eede9310",
+  "repository": "lean4human/L4H-20261210-073445-9115-bubboloni-caceres-neighbourhood-upsets",
+  "reviewer_operation": "site-review-FC4E99KhnmevpSCx7MC7mFysM51iWgvug7afEjgH1LQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first conjecture across pp. 25–26 uses the graph conventions on p. 3, the definition of convex geometry on p. 4, the common neighbourhood and convexity on pp. 5–8, and the upset and preorder definitions on pp. 15–16. The frozen statement and Lean encode all those clauses with the universal graph and upset quantifiers. The boundary conventions for the empty hull and empty intersection appear explicitly. The paper proves that convex sets are upsets in Lemma 29(iv), and its first conjecture asks for the reverse direction. The recorded target is this conjecture. The second conjecture about extreme vertices and the even-order construction question are separate statements in the same paper.",
+  "source_digest": "377adaaacf911dc77a7c7881fcc782b4b8fb155ffa478466b369a884b2bb0dcd",
+  "target_id": "proposition"
+}

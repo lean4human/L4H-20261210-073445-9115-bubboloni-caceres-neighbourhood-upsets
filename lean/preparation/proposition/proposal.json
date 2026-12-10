@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple undirected graph with $V\\ne\\varnothing$.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "  ∀ (V : Type u) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in V$, let $B(x)=\\{x\\}\\cup\\{y\\in V\\mid\\{x,y\\}\\in E\\}$ be its closed neighbourhood.",
+      "id": "closed-neighbourhood",
+      "lean_fragment": "noncomputable def BubboloniCaceresUpsets.closedNeighbourhood (G : SimpleGraph α)\n    (x : α) : Finset α := by\n  classical\n  exact Finset.univ.filter (fun y => x = y ∨ G.Adj x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X\\subseteq V$, let $N(X)=\\bigcap_{x\\in X}B(x)$ be the common closed neighbourhood, with $N(\\varnothing)=V$.",
+      "id": "common-closed-neighbourhood",
+      "lean_fragment": "noncomputable def BubboloniCaceresUpsets.common (G : SimpleGraph α)\n    (X : Finset α) : Finset α := by\n  classical\n  exact Finset.univ.filter\n    (fun y => ∀ x ∈ X, y ∈ BubboloniCaceresUpsets.closedNeighbourhood G x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The neighbourhood-convex sets form the family $\\mathcal{C}=\\{\\varnothing\\}\\cup\\{N(Y)\\mid Y\\subseteq V\\}$.",
+      "id": "convex-family",
+      "lean_fragment": "noncomputable def BubboloniCaceresUpsets.convex (G : SimpleGraph α)\n    (K : Finset α) : Prop :=\n  K = ∅ ∨ ∃ Y, BubboloniCaceresUpsets.common G Y = K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $h$ for the neighbourhood-convex hull, given by $h(\\varnothing)=\\varnothing$ and $h(X)=N(N(X))$ for nonempty $X$.",
+      "id": "convex-hull",
+      "lean_fragment": "noncomputable def BubboloniCaceresUpsets.hull (G : SimpleGraph α) (X : Finset α) : Finset α :=\n  if X = ∅ then ∅ else BubboloniCaceresUpsets.common G (BubboloniCaceresUpsets.common G X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $K\\in\\mathcal{C}$, let $\\operatorname{ex}(K)=\\{x\\in K\\mid K\\setminus\\{x\\}\\in\\mathcal{C}\\}$.",
+      "id": "extreme-vertices",
+      "lean_fragment": "noncomputable def BubboloniCaceresUpsets.extremes (G : SimpleGraph α)\n    (K : Finset α) : Finset α := by\n  classical\n  exact K.filter (fun x => BubboloniCaceresUpsets.convex G (K.erase x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that this convexity is a convex geometry, meaning that $h(\\operatorname{ex}(K))=K$ for every $K\\in\\mathcal{C}$.",
+      "id": "geometry-hypothesis",
+      "lean_fragment": "    (∀ K, BubboloniCaceresUpsets.convex G K →\n      BubboloniCaceresUpsets.hull G (BubboloniCaceresUpsets.extremes G K) = K) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the preorder $x\\preceq y$ defined by $B(x)\\subseteq B(y)$",
+      "id": "neighbourhood-preorder",
+      "lean_fragment": "      (∀ x ∈ U, ∀ y, BubboloniCaceresUpsets.closedNeighbourhood G x ⊆\n        BubboloniCaceresUpsets.closedNeighbourhood G y → y ∈ U) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $U$ is an upset if for all $x,y\\in V$, $x\\in U$ and $x\\preceq y$ imply $y\\in U$.",
+      "id": "upset-condition",
+      "lean_fragment": "    ∀ U : Finset V,\n      (∀ x ∈ U, ∀ y, BubboloniCaceresUpsets.closedNeighbourhood G x ⊆\n        BubboloniCaceresUpsets.closedNeighbourhood G y → y ∈ U) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that every upset $U\\subseteq V$ in the preorder $x\\preceq y$ defined by $B(x)\\subseteq B(y)$ belongs to $\\mathcal{C}$.",
+      "id": "upsets-are-convex",
+      "lean_fragment": "  ∀ (V : Type u) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V),\n    (∀ K, BubboloniCaceresUpsets.convex G K →\n      BubboloniCaceresUpsets.hull G (BubboloniCaceresUpsets.extremes G K) = K) →\n    ∀ U : Finset V,\n      (∀ x ∈ U, ∀ y, BubboloniCaceresUpsets.closedNeighbourhood G x ⊆\n        BubboloniCaceresUpsets.closedNeighbourhood G y → y ∈ U) →\n      BubboloniCaceresUpsets.convex G U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-494ac88139cd5f98580efebae2e6fbcc9b764adf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether the upset condition is sufficient for a vertex set to be neighbourhood-convex whenever the graph defines a neighbourhood convex geometry.",
+      "credit": "Daniela Bubboloni and José Cáceres state the conjecture in arXiv:2608.25912v1, pp. 25–26. The fixed TrureTuring declaration result supplies a Lean proof for the full range of graphs.",
+      "motivation": "The neighbourhood preorder encodes comparisons between closed vertex neighbourhoods. Lemma 29(iv) shows that every neighbourhood-convex set is an upset.",
+      "statement": "Let $G=(V,E)$ be a finite simple undirected graph with $V\\ne\\varnothing$. For $x\\in V$, let $B(x)=\\{x\\}\\cup\\{y\\in V\\mid\\{x,y\\}\\in E\\}$ be its closed neighbourhood. For $X\\subseteq V$, let $N(X)=\\bigcap_{x\\in X}B(x)$ be the common closed neighbourhood, with $N(\\varnothing)=V$.\n\nThe neighbourhood-convex sets form the family $\\mathcal{C}=\\{\\varnothing\\}\\cup\\{N(Y)\\mid Y\\subseteq V\\}$. Write $h$ for the neighbourhood-convex hull, given by $h(\\varnothing)=\\varnothing$ and $h(X)=N(N(X))$ for nonempty $X$. For $K\\in\\mathcal{C}$, let $\\operatorname{ex}(K)=\\{x\\in K\\mid K\\setminus\\{x\\}\\in\\mathcal{C}\\}$.\n\nAssume that this convexity is a convex geometry, meaning that $h(\\operatorname{ex}(K))=K$ for every $K\\in\\mathcal{C}$. The conjecture asserts that every upset $U\\subseteq V$ in the preorder $x\\preceq y$ defined by $B(x)\\subseteq B(y)$ belongs to $\\mathcal{C}$. Here $U$ is an upset if for all $x,y\\in V$, $x\\in U$ and $x\\preceq y$ imply $y\\in U$.",
+      "title": "Bubboloni–Cáceres conjecture on neighbourhood upsets"
+    },
+    "zh": {
+      "contribution": "冻结命题记录论文提出的逆向蕴含。在邻域凸几何中，每个邻域预序上集都是邻域凸集。",
+      "credit": "Daniela Bubboloni 与 José Cáceres 在 arXiv:2608.25912v1 第 25–26 页提出这条猜想。TrureTuring 的固定声明 result 覆盖其全部图的范围。",
+      "motivation": "邻域预序用闭邻域的包含关系比较顶点。论文引理 29(iv) 证明每个邻域凸集都是该预序的上集。",
+      "statement": "设 $G=(V,E)$ 是有限简单无向图，且 $V\\ne\\varnothing$。对 $x\\in V$，记 $B(x)=\\{x\\}\\cup\\{y\\in V\\mid\\{x,y\\}\\in E\\}$ 为其闭邻域。对 $X\\subseteq V$，记 $N(X)=\\bigcap_{x\\in X}B(x)$ 为公共闭邻域，并约定 $N(\\varnothing)=V$。\n\n邻域凸集族为 $\\mathcal{C}=\\{\\varnothing\\}\\cup\\{N(Y)\\mid Y\\subseteq V\\}$。记 $h$ 为邻域凸包，其中 $h(\\varnothing)=\\varnothing$，非空 $X$ 的凸包为 $h(X)=N(N(X))$。对 $K\\in\\mathcal{C}$，其极点集为 $\\operatorname{ex}(K)=\\{x\\in K\\mid K\\setminus\\{x\\}\\in\\mathcal{C}\\}$。\n\n假设这一凸性构成凸几何，即每个 $K\\in\\mathcal{C}$ 都满足 $h(\\operatorname{ex}(K))=K$。以 $B(x)\\subseteq B(y)$ 定义邻域预序 $x\\preceq y$。猜想断言，该预序的每个上集 $U\\subseteq V$ 都属于 $\\mathcal{C}$。集合 $U$ 为上集，是指对所有 $x,y\\in V$，若 $x\\in U$ 且 $x\\preceq y$，则 $y\\in U$。",
+      "title": "Bubboloni–Cáceres 邻域上集猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073445-9115-bubboloni-caceres-neighbourhood-upsets",
+  "review_scope": {
+    "boundary_cases": "The empty common-neighbourhood input yields the whole set. The empty hull input yields the empty set. Convexity admits the empty and the whole sets, which are both upsets. Disconnected graphs and graphs with stars remain in scope.",
+    "correspondence": {
+      "conclusion": "The selected subset is empty or equals the common closed neighbourhood of some vertex subset, so it is neighbourhood-convex.",
+      "correspondence": "README.md and Target.lean agree on the five definitions, the two nested implications, all vertex and subset quantifiers, and the direction of neighbourhood inclusion.",
+      "definitions": "Sections 2.1–2.2, Definitions 3, 5, 9 and 28, Proposition 12(1) and the definition of upset in Section 5.1 fix the graph, convexity and order terminology.",
+      "hypotheses": "The finite nonempty simple graph satisfies extreme-point generation for every convex set. The selected subset is upward closed under inclusion of closed neighbourhoods.",
+      "reviewer": "site-review-FC4E99KhnmevpSCx7MC7mFysM51iWgvug7afEjgH1LQ",
+      "scope": "The first conjecture is recorded at every finite nonempty graph order. The even-order construction question and the extreme-vertices conjecture have distinct source coordinates.",
+      "source_statement": "The first conjecture in Conclusions and future lines of work, arXiv:2608.25912v1, pp. 25–26, asserts that any upset in P(G) is neighbourhood-convex when (G,n) is a convex geometry."
+    },
+    "dependencies": "The frozen target imports Mathlib for simple graphs and finite sets and defines its five graph-specific notions locally. Lemma 29(iv) describes the published converse, and the pinned TrureTuring theorem proves the recorded direction.",
+    "domains": "An arbitrary finite nonempty vertex type with decidable equality represents the vertices. SimpleGraph represents unordered, loopless adjacency, and Finset represents every vertex subset.",
+    "nonvacuity": "In the singleton graph the convex family consists of the empty set and the singleton, and each is the hull of its extremes. Both are upsets, including the nonempty singleton.",
+    "preparer": "site-publication-494ac88139cd5f98580efebae2e6fbcc9b764adf",
+    "reviewer": "site-review-FC4E99KhnmevpSCx7MC7mFysM51iWgvug7afEjgH1LQ",
+    "source_sha256": "377adaaacf911dc77a7c7881fcc782b4b8fb155ffa478466b369a884b2bb0dcd",
+    "target_digest": "6ce8e62bd26c540385de7b789430a4dc1c4f97946e1b551adc915323a6b545af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniela Bubboloni",
+      "José Cáceres"
+    ],
+    "locator": "“Conclusions and future lines of work,” pp. 25–26, the sentence beginning “We conjecture that, given a convex geometry (G, n), any upset”.",
+    "path": "README.md",
+    "prior_credit": "Daniela Bubboloni and José Cáceres posed the conjecture in arXiv:2608.25912v1. TrureTuring proves it for every finite nonempty simple graph satisfying the convex geometry hypothesis in D5.S3.Combinatorics.Graph.BubboloniCaceresNeighbourhoodUpsets.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "494ac88139cd5f98580efebae2e6fbcc9b764adf",
+    "sha256": "377adaaacf911dc77a7c7881fcc782b4b8fb155ffa478466b369a884b2bb0dcd"
+  },
+  "source_digest": "377adaaacf911dc77a7c7881fcc782b4b8fb155ffa478466b369a884b2bb0dcd",
+  "sources": {
+    "README.md": {
+      "sha256": "377adaaacf911dc77a7c7881fcc782b4b8fb155ffa478466b369a884b2bb0dcd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\nvariable {α : Type u} [Fintype α] [DecidableEq α]\n\n/-- The closed neighbourhood of a vertex. -/\nnoncomputable def BubboloniCaceresUpsets.closedNeighbourhood (G : SimpleGraph α)\n    (x : α) : Finset α := by\n  classical\n  exact Finset.univ.filter (fun y => x = y ∨ G.Adj x y)\n\n/-- The common closed neighbourhood, including all vertices when X is empty. -/\nnoncomputable def BubboloniCaceresUpsets.common (G : SimpleGraph α)\n    (X : Finset α) : Finset α := by\n  classical\n  exact Finset.univ.filter\n    (fun y => ∀ x ∈ X, y ∈ BubboloniCaceresUpsets.closedNeighbourhood G x)\n\nnoncomputable def BubboloniCaceresUpsets.convex (G : SimpleGraph α)\n    (K : Finset α) : Prop :=\n  K = ∅ ∨ ∃ Y, BubboloniCaceresUpsets.common G Y = K\n\n/-- The neighbourhood-convex hull fixes the empty set. -/\nnoncomputable def BubboloniCaceresUpsets.hull (G : SimpleGraph α) (X : Finset α) : Finset α :=\n  if X = ∅ then ∅ else BubboloniCaceresUpsets.common G (BubboloniCaceresUpsets.common G X)\n\nnoncomputable def BubboloniCaceresUpsets.extremes (G : SimpleGraph α)\n    (K : Finset α) : Finset α := by\n  classical\n  exact K.filter (fun x => BubboloniCaceresUpsets.convex G (K.erase x))\n\n/-- Bubboloni and Cáceres, arXiv:2608.25912v1, pp. 25–26. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V),\n    (∀ K, BubboloniCaceresUpsets.convex G K →\n      BubboloniCaceresUpsets.hull G (BubboloniCaceresUpsets.extremes G K) = K) →\n    ∀ U : Finset V,\n      (∀ x ∈ U, ∀ y, BubboloniCaceresUpsets.closedNeighbourhood G x ⊆\n        BubboloniCaceresUpsets.closedNeighbourhood G y → y ∈ U) →\n      BubboloniCaceresUpsets.convex G U\n",
+    "state": "preparing",
+    "target_digest": "6ce8e62bd26c540385de7b789430a4dc1c4f97946e1b551adc915323a6b545af"
+  },
+  "target_id": "proposition"
+}
